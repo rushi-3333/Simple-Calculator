@@ -1,5 +1,7 @@
 # Simple Calculator
 
+**[Live demo](https://rushi-3333.github.io/Rushi-Protfolio/demos/calculator/)** · Use the keypad or type with the keyboard. Enter calculates, Backspace removes a digit and Escape clears the expression.
+
 A minimal calculator built with HTML, CSS, and JavaScript. Clean orange and black design with circular buttons and expression display.
 
 ## Features
@@ -40,3 +42,4 @@ Simple Calculator/
 - Circular number/operator buttons
 - Orange (#ff8c00) for operators and equals, black/dark gray for background and number keys
 - Expression line in orange above the main result display
+

@@ -10,8 +10,8 @@
     <div class="app">
             <div class="calculator">
                 <div class="display">
-                    <div id="expression" class="expression"></div>
-                    <input type="text" id="display" readonly value="0">
+                    <div aria-live="polite" id="expression" class="expression"></div>
+                    <input type="text" id="display" aria-label="Calculator result" readonly value="0">
                 </div>
             <div class="buttons">
                 <button class="btn btn-operator" data-value="C">C</button>

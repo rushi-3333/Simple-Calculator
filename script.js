@@ -34,6 +34,7 @@ function formatOperator(op) {
 
 function inputNumber(num) {
     if (shouldResetDisplay) {
+        if (!operator) updateExpression('');
         currentValue = num === '.' ? '0.' : num;
         shouldResetDisplay = false;
     } else {
@@ -75,6 +76,7 @@ function inputOperator(op) {
 
     if (operator && !shouldResetDisplay) {
         calculate();
+        if (display.value === "Error") return;
     }
 
     previousValue = currentValue;
@@ -109,11 +111,11 @@ function calculate() {
 
     updateExpression(`${prev} ${formatOperator(operator)} ${curr}`);
 
-    if (result === 'Error') {
+    if (!Number.isFinite(result)) {
         currentValue = '0';
         updateDisplay('Error');
     } else {
-        currentValue = String(Math.round(result * 1e10) / 1e10);
+        currentValue = String(Number(result.toPrecision(12)));
         updateDisplay(currentValue);
     }
 
@@ -134,4 +136,21 @@ buttons.forEach(btn => {
             calculate();
         }
     });
+});
+
+document.addEventListener('keydown', event => {
+    if (event.metaKey || event.ctrlKey || event.altKey) return;
+    const key = event.key;
+    if (key === 'Backspace') {
+        event.preventDefault();
+        if (!shouldResetDisplay && !currentValue.includes('e')) {
+            currentValue = currentValue.slice(0, -1).replace(/^-$/, '') || '0';
+            updateDisplay(currentValue);
+        }
+        return;
+    }
+    const mapped = { Enter: '=', Escape: 'C', Delete: 'C', c: 'C', x: '*' }[key] || key;
+    if (!/^[0-9.+*/%C=-]$/.test(mapped)) return;
+    event.preventDefault();
+    document.querySelector('[data-value="' + mapped + '"]').click();
 });
