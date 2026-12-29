@@ -138,15 +138,20 @@ buttons.forEach(btn => {
     });
 });
 
+function deleteDigit() {
+    if (!shouldResetDisplay && !currentValue.includes('e')) {
+        currentValue = currentValue.slice(0, -1).replace(/^-$/, '') || '0';
+        updateDisplay(currentValue);
+    }
+}
+document.getElementById('backspace').addEventListener('click', deleteDigit);
+
 document.addEventListener('keydown', event => {
     if (event.metaKey || event.ctrlKey || event.altKey) return;
     const key = event.key;
     if (key === 'Backspace') {
         event.preventDefault();
-        if (!shouldResetDisplay && !currentValue.includes('e')) {
-            currentValue = currentValue.slice(0, -1).replace(/^-$/, '') || '0';
-            updateDisplay(currentValue);
-        }
+        deleteDigit();
         return;
     }
     const mapped = { Enter: '=', Escape: 'C', Delete: 'C', c: 'C', x: '*' }[key] || key;

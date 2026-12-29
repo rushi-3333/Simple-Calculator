@@ -130,3 +130,8 @@ body {
     aspect-ratio: 2 / 1;
     border-radius: 50px;
 }
+
+.display-tools { display:flex; align-items:center; gap:8px; }
+.display-tools .expression { flex:1; min-width:0; overflow-wrap:anywhere; }
+#backspace { color:#ffb657; background:#242424; border:none; cursor:pointer; width:44px; height:40px; border-radius:12px; font-size:22px; }
+#backspace:hover { background:#3b352c; }
